@@ -5,15 +5,17 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  # Задание 2: Расписание запуска
   schedule:
-    - cron: '30 12 * * 3' # Среда 12:30
-    - cron: '0 22 * * 5'  # Пятница 22:00
+    - cron: '30 12 * * 3'  # Среда в 12:30 UTC
+    - cron: '0 22 * * 5'   # Пятница в 22:00 UTC
 
 permissions:
   contents: read
 
 jobs:
   build:
+    # Задание 3: Матричная стратегия
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
@@ -28,10 +30,12 @@ jobs:
         uses: actions/setup-java@v4
         with:
           java-version: '${{ matrix.java-version }}'
-          distribution: 'zulu' # Важно: zulu нужен для Java 13
+          # Используем zulu, так как temurin удалил Java 13
+          distribution: 'zulu' 
       
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
       
+      # Исправление ошибки Permission denied для Linux/Mac
       - name: Build and test with Gradle Wrapper
-        run: bash ./gradlew build # Важно: bash нужен для Linux/Mac
+        run: bash ./gradlew build
