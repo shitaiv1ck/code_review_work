@@ -31,4 +31,4 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Build and test with Gradle Wrapper
         shell: bash
-        run: ./gradlew build
+        run: bash ./gradlew build
