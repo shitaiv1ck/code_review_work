@@ -14,15 +14,20 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        java-version: [11, 13, 17]
+    
+    runs-on: ${{ matrix.os }}
     
     steps:
       - uses: actions/checkout@v7
       
-      - name: Set up JDK 11
+      - name: Set up JDK ${{ matrix.java-version }}
         uses: actions/setup-java@v6
         with:
-          java-version: '11'
+          java-version: '${{ matrix.java-version }}'
           distribution: 'temurin'
       
       - uses: gradle/actions/setup-gradle@v6
