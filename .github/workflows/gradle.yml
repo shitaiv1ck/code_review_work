@@ -6,8 +6,8 @@ on:
   pull_request:
     branches: ["main"]
   schedule:
-    - cron: '30 12 * * 3'
-    - cron: '0 22 * * 5'
+    - cron: '30 12 * * 3' # Среда 12:30
+    - cron: '0 22 * * 5'  # Пятница 22:00
 
 permissions:
   contents: read
@@ -28,10 +28,10 @@ jobs:
         uses: actions/setup-java@v4
         with:
           java-version: '${{ matrix.java-version }}'
-          distribution: 'zulu' 
+          distribution: 'zulu' # Важно: zulu нужен для Java 13
       
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
       
       - name: Build and test with Gradle Wrapper
-        run: bash ./gradlew build
+        run: bash ./gradlew build # Важно: bash нужен для Linux/Mac
