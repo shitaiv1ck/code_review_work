@@ -5,6 +5,9 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  schedule:
+    - cron: '30 12 * * 3'    # Среда в 12:30 UTC
+    - cron: '0 22 * * 5'     # Пятница в 22:00 UTC
 
 permissions:
   contents: read
