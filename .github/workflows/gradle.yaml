@@ -2,9 +2,9 @@ name: Java CI with Gradle
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "practice-9" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "practice-9" ]
   schedule:
     - cron: '30 12 * * 3'
     - cron: '0 22 * * 5'
